@@ -2,10 +2,540 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>Stargazers log</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chicago Tribune | News</title>
+    <style>
+      :root {
+        --ink: #171717;
+        --muted: #686868;
+        --line: #d8d8d8;
+        --red: #bf0a30;
+        --paper: #fff;
+        --soft: #f4f4f2;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: Georgia, "Times New Roman", serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a { color: inherit; text-decoration: none; }
+      a:hover { color: var(--red); }
+
+      .utility {
+        height: 36px;
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+      }
+
+      .utility-inner, .masthead-inner, .nav-inner, main, .footer-inner {
+        width: min(1180px, calc(100% - 40px));
+        margin-inline: auto;
+      }
+
+      .utility-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .edition, .utility-links { display: flex; align-items: center; gap: 18px; }
+      .edition strong { color: var(--red); }
+
+      .subscribe {
+        border: 1px solid var(--ink);
+        border-radius: 2px;
+        padding: 6px 10px;
+        font-weight: 700;
+      }
+
+      .masthead-inner {
+        min-height: 112px;
+        display: grid;
+        grid-template-columns: 180px 1fr 180px;
+        align-items: center;
+      }
+
+      .weather {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .weather strong { display: block; font-size: 16px; }
+
+      .logo {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(38px, 5vw, 66px);
+        font-weight: 900;
+        text-align: center;
+        letter-spacing: -4px;
+        line-height: 1;
+      }
+
+      .logo span { display: block; }
+
+      .logo em {
+        display: block;
+        margin-top: 8px;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 10px;
+        font-style: normal;
+        font-weight: 700;
+        letter-spacing: 5px;
+      }
+
+      .search-wrap { text-align: right; }
+
+      .search {
+        width: 150px;
+        height: 32px;
+        border: 1px solid var(--line);
+        border-right: 0;
+        padding: 0 9px;
+        font-family: Arial, Helvetica, sans-serif;
+        outline: none;
+      }
+
+      .search-button {
+        width: 32px;
+        height: 32px;
+        margin-left: -4px;
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: white;
+        cursor: pointer;
+        vertical-align: top;
+      }
+
+      nav {
+        border-top: 4px solid var(--ink);
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .nav-inner {
+        min-height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(12px, 2.2vw, 28px);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      main { padding: 18px 0 56px; }
+
+      .section-kicker {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 14px;
+        color: var(--red);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+
+      .section-kicker::after {
+        content: "";
+        height: 1px;
+        flex: 1;
+        background: var(--line);
+      }
+
+      .lead-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(280px, .75fr);
+        gap: 24px;
+      }
+
+      .lead-story {
+        display: grid;
+        grid-template-columns: 1.15fr .85fr;
+        gap: 20px;
+        align-items: end;
+      }
+
+      .lead-story img {
+        width: 100%;
+        height: 390px;
+        display: block;
+        object-fit: cover;
+      }
+
+      .story-label {
+        display: block;
+        margin-bottom: 7px;
+        color: var(--red);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      h1, h2, h3, p { margin-top: 0; }
+
+      .lead-copy h1 {
+        margin-bottom: 14px;
+        font-size: clamp(34px, 4.2vw, 58px);
+        line-height: .96;
+        letter-spacing: -2.3px;
+      }
+
+      .lead-copy p {
+        color: #454545;
+        font-size: 17px;
+        line-height: 1.42;
+      }
+
+      .side-list { border-top: 1px solid var(--ink); }
+
+      .side-story {
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        gap: 12px;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .side-story img {
+        width: 92px;
+        height: 72px;
+        object-fit: cover;
+      }
+
+      .side-story h3 {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.12;
+      }
+
+      .latest-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-top: 30px;
+        padding-top: 18px;
+        border-top: 4px solid var(--ink);
+      }
+
+      .card {
+        min-width: 0;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 16px;
+      }
+
+      .card img {
+        width: 100%;
+        height: 190px;
+        display: block;
+        object-fit: cover;
+        margin-bottom: 12px;
+      }
+
+      .card h2 {
+        margin-bottom: 8px;
+        font-size: 24px;
+        line-height: 1.05;
+      }
+
+      .card p {
+        color: var(--muted);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .headlines {
+        margin-top: 36px;
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 24px;
+      }
+
+      .headline-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 24px;
+      }
+
+      .headline-item {
+        min-height: 96px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .headline-item .number {
+        color: var(--red);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 24px;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      .headline-item h3 {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.12;
+      }
+
+      .newsletter {
+        background: var(--soft);
+        border-top: 4px solid var(--red);
+        padding: 22px;
+        align-self: start;
+      }
+
+      .newsletter h2 { margin-bottom: 8px; font-size: 26px; }
+      .newsletter p { color: var(--muted); line-height: 1.45; }
+
+      .newsletter form { display: flex; margin-top: 16px; }
+      .newsletter input {
+        min-width: 0;
+        flex: 1;
+        height: 38px;
+        border: 1px solid #aaa;
+        padding: 0 10px;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .newsletter button {
+        border: 0;
+        background: var(--red);
+        color: white;
+        padding: 0 14px;
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      footer {
+        background: #191919;
+        color: white;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .footer-inner {
+        min-height: 110px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+      }
+
+      .footer-links { display: flex; gap: 18px; }
+      .menu-button { display: none; }
+
+      @media (max-width: 900px) {
+        .masthead-inner { grid-template-columns: 120px 1fr 120px; }
+        .lead-grid { grid-template-columns: 1fr; }
+        .lead-story { grid-template-columns: 1fr 1fr; }
+        .lead-story img { height: 340px; }
+        .side-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 16px; }
+        .latest-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+
+      @media (max-width: 680px) {
+        .utility-inner, .masthead-inner, .nav-inner, main, .footer-inner { width: min(100% - 24px, 1180px); }
+        .utility-links a:not(.subscribe), .edition span, .weather, .search-wrap { display: none; }
+        .masthead-inner { min-height: 86px; grid-template-columns: 48px 1fr 48px; }
+        .logo { font-size: 38px; letter-spacing: -2px; }
+        .logo em { letter-spacing: 3px; }
+        .menu-button {
+          display: block;
+          border: 0;
+          background: transparent;
+          font-size: 24px;
+          text-align: left;
+        }
+        nav { position: relative; }
+        .nav-inner {
+          display: none;
+          position: absolute;
+          z-index: 10;
+          width: 100%;
+          padding: 12px;
+          background: white;
+          border-bottom: 1px solid var(--ink);
+        }
+        .nav-inner.open { display: grid; grid-template-columns: repeat(2, 1fr); }
+        .lead-story { display: block; }
+        .lead-story img { height: 280px; margin-bottom: 16px; }
+        .lead-copy h1 { font-size: 38px; }
+        .side-list { display: block; }
+        .latest-grid { grid-template-columns: 1fr; }
+        .card img { height: 230px; }
+        .headlines { grid-template-columns: 1fr; }
+        .headline-list { grid-template-columns: 1fr; }
+        .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: 12px; }
+      }
+    </style>
   </head>
   <body>
-    <h1>Stargazers log</h1>
-    <p>A log of the repositories I've starred.</p>
+    <header>
+      <div class="utility">
+        <div class="utility-inner">
+          <div class="edition"><strong>Chicago</strong><span>Wednesday, Dec. 16, 2026</span></div>
+          <div class="utility-links">
+            <a href="#">Newsletters</a>
+            <a href="#">Podcasts</a>
+            <a class="subscribe" href="#">Subscribe</a>
+          </div>
+        </div>
+      </div>
+      <div class="masthead-inner">
+        <div class="weather">WEDNESDAY<strong>34° / 28°</strong>Mostly cloudy</div>
+        <a class="logo" href="#" aria-label="Chicago Tribune home">
+          <span>Chicago Tribune</span>
+          <em>CHICAGO'S TOP SOURCE FOR NEWS</em>
+        </a>
+        <div class="search-wrap">
+          <input class="search" id="search" type="search" placeholder="Search">
+          <button class="search-button" id="search-button" aria-label="Search">⌕</button>
+        </div>
+        <button class="menu-button" id="menu-button" aria-label="Open menu">☰</button>
+      </div>
+      <nav>
+        <div class="nav-inner" id="nav">
+          <a href="#">News</a><a href="#">Business</a><a href="#">Sports</a>
+          <a href="#">Arts &amp; Theater</a><a href="#">Politics</a><a href="#">Opinion</a>
+          <a href="#">Dining</a><a href="#">Obituaries</a><a href="#">Weather</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <div class="section-kicker">Top Story</div>
+      <section class="lead-grid" aria-label="Top stories">
+        <article class="lead-story">
+          <a href="https://www.chicagotribune.com/2026/12/16/hicagoan-year-museums-louise-bernard-obama-center/" target="_blank" rel="noopener">
+            <img src="https://www.chicagotribune.com/wp-content/uploads/2026/12/CTC-L-ENT-COTY-MUSEUMS-2026-07_270128867.jpg" alt="Louise Bernard at the Obama Presidential Center Museum">
+          </a>
+          <div class="lead-copy">
+            <span class="story-label">Chicagoan of the Year</span>
+            <h1><a href="https://www.chicagotribune.com/2026/12/16/hicagoan-year-museums-louise-bernard-obama-center/" target="_blank" rel="noopener">Louise Bernard found the shape for the Obama Presidential Center Museum</a></h1>
+            <p>The museum at the Obama Presidential Center is a reflection of who we are as Americans.</p>
+          </div>
+        </article>
+
+        <div class="side-list">
+          <article class="side-story">
+            <a href="https://www.chicagotribune.com/2026/12/16/congress-may-finally-pass-the-farm-bill-but-illinois-farmers-face-uncertainty-on-conservation-funds/" target="_blank" rel="noopener">
+              <img src="https://www.chicagotribune.com/wp-content/uploads/2026/12/CTC-L-FARMBILL08.jpg" alt="Corey Johnson harvests corn">
+            </a>
+            <h3><a href="https://www.chicagotribune.com/2026/12/16/congress-may-finally-pass-the-farm-bill-but-illinois-farmers-face-uncertainty-on-conservation-funds/" target="_blank" rel="noopener">Farm Bill may pass, but Illinois farmers face uncertainty</a></h3>
+          </article>
+          <article class="side-story">
+            <a href="https://www.chicagotribune.com/2026/12/16/study-skyline-curriculum-boosted-cps-early-reading-scores-but-only-where-teachers-got-training/" target="_blank" rel="noopener">
+              <img src="https://www.chicagotribune.com/wp-content/uploads/2026/12/ctc-l-cps-budget-vote-03.jpg" alt="Chicago Public Schools headquarters">
+            </a>
+            <h3><a href="https://www.chicagotribune.com/2026/12/16/study-skyline-curriculum-boosted-cps-early-reading-scores-but-only-where-teachers-got-training/" target="_blank" rel="noopener">Skyline curriculum boosted CPS reading scores where teachers trained</a></h3>
+          </article>
+          <article class="side-story">
+            <a href="https://www.chicagotribune.com/2026/12/16/chicago-bears-mailbag-offensive-line-changes/" target="_blank" rel="noopener">
+              <img src="https://www.chicagotribune.com/wp-content/uploads/2026/10/CTC-L-BEARS-PATRIOTS-102226-99.jpg?w=291" alt="Chicago Bears offensive line">
+            </a>
+            <h3><a href="https://www.chicagotribune.com/2026/12/16/chicago-bears-mailbag-offensive-line-changes/" target="_blank" rel="noopener">Bears mailbag: What would give Chicago a shot vs. the 49ers?</a></h3>
+          </article>
+          <article class="side-story">
+            <a href="https://www.chicagotribune.com/2026/12/16/chicago-foodie-gift-guide/" target="_blank" rel="noopener">
+              <img src="https://www.chicagotribune.com/wp-content/uploads/2026/12/CTC-L-food-gift-guide003_269948324.jpg?w=276" alt="Snowman cupcakes">
+            </a>
+            <h3><a href="https://www.chicagotribune.com/2026/12/16/chicago-foodie-gift-guide/" target="_blank" rel="noopener">A Chicago-style foodie gift guide</a></h3>
+          </article>
+        </div>
+      </section>
+
+      <section class="latest-grid" aria-label="Latest stories">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?auto=format&fit=crop&w=900&q=85" alt="Snow-covered Chicago street">
+          <span class="story-label">Breaking News</span>
+          <h2><a href="https://www.chicagotribune.com/2026/12/16/one-person-killed-another-injured-in-itasca-shooting/" target="_blank" rel="noopener">One person killed, another injured in Itasca shooting</a></h2>
+          <p>20 minutes ago · Suburban</p>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1519155033247-4e05bde6bdc1?auto=format&fit=crop&w=900&q=85" alt="Chicago downtown skyline">
+          <span class="story-label">Bears</span>
+          <h2><a href="https://www.chicagotribune.com/2026/12/16/chicago-bears-ben-johnson-stanky-legg/" target="_blank" rel="noopener">Should Ben Johnson’s lack of a Stanky Legg concern Bears fans?</a></h2>
+          <p>5 hours ago · Sports Column</p>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=85" alt="A theater stage">
+          <span class="story-label">Arts &amp; Theater</span>
+          <h2><a href="https://www.chicagotribune.com/2026/12/16/chicagoan-year-theater-derek-van-barham/" target="_blank" rel="noopener">Derek Van Barham led Kokandy Productions to a terrific year</a></h2>
+          <p>5 hours ago · Chicagoan of the Year</p>
+        </article>
+      </section>
+
+      <section class="headlines">
+        <div>
+          <div class="section-kicker">Latest Headlines</div>
+          <div class="headline-list" id="headline-list">
+            <article class="headline-item"><span class="number">1</span><h3><a href="https://www.chicagotribune.com/2026/12/16/one-person-killed-another-injured-in-itasca-shooting/" target="_blank" rel="noopener">One person killed, another injured in Itasca shooting</a></h3></article>
+            <article class="headline-item"><span class="number">2</span><h3><a href="https://www.chicagotribune.com/2026/12/16/chicago-bears-ben-johnson-stanky-legg/" target="_blank" rel="noopener">Ben Johnson’s lack of a Stanky Legg raises questions</a></h3></article>
+            <article class="headline-item"><span class="number">3</span><h3><a href="https://www.chicagotribune.com/2026/12/16/chicagoan-year-books-daniel-kraus/" target="_blank" rel="noopener">Author Daniel Kraus didn’t let a Pulitzer interrupt his work</a></h3></article>
+            <article class="headline-item"><span class="number">4</span><h3><a href="https://www.chicagotribune.com/2026/12/16/were-not-sitting-on-our-hands-arlington-heights-moves-to-set-up-stadium-authority/" target="_blank" rel="noopener">Arlington Heights moves to set up stadium authority</a></h3></article>
+            <article class="headline-item"><span class="number">5</span><h3><a href="https://www.chicagotribune.com/2026/12/16/tampa-bay-buccaneers-bucky-irving-closing-chapter/" target="_blank" rel="noopener">Buccaneers RB hints at retirement on social media</a></h3></article>
+            <article class="headline-item"><span class="number">6</span><h3><a href="https://www.chicagotribune.com/2026/12/16/chicagoan-of-the-year/" target="_blank" rel="noopener">Chicagoans of the Year in the Arts: 2026</a></h3></article>
+          </div>
+        </div>
+
+        <aside class="newsletter">
+          <span class="story-label">Chicago Tribune</span>
+          <h2>Morning Headlines</h2>
+          <p>Get the stories you need to know, every morning.</p>
+          <form id="newsletter-form">
+            <input type="email" placeholder="Email address" aria-label="Email address" required>
+            <button type="submit">Sign up</button>
+          </form>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <strong>Chicago Tribune</strong>
+        <div class="footer-links"><a href="#">About</a><a href="#">Contact</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+      </div>
+    </footer>
+
+    <script>
+      const menuButton = document.getElementById("menu-button");
+      const nav = document.getElementById("nav");
+      menuButton.addEventListener("click", () => nav.classList.toggle("open"));
+
+      const search = document.getElementById("search");
+      const headlineList = document.getElementById("headline-list");
+      document.getElementById("search-button").addEventListener("click", () => {
+        const term = search.value.trim().toLowerCase();
+        headlineList.querySelectorAll(".headline-item").forEach((item) => {
+          item.hidden = term && !item.textContent.toLowerCase().includes(term);
+        });
+      });
+      search.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") document.getElementById("search-button").click();
+      });
+
+      document.getElementById("newsletter-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const button = event.currentTarget.querySelector("button");
+        button.textContent = "Added";
+        button.disabled = true;
+      });
+    </script>
   </body>
 </html>
